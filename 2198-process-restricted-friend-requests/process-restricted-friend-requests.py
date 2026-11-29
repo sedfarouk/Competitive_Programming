@@ -1,49 +1,43 @@
-class UnionFind:
-    def __init__(self, n, restrictions):
-        self.par = [*range(n)]
-        self.members = [set([i]) for i in range(n)]
-        self.enemies = [set() for i in range(n)]
-        self.size = [1] * n
+class DSU:
+    def __init__(self, n):
+        self.par = {i:i for i in range(n)}
+        self.grps = {i:{i,} for i in range(n)}
 
-        for u, v in restrictions:
-            self.enemies[u].add(v)
-            self.enemies[v].add(u)
+    def find(self, r):
+        if self.par[r] == r: return r
+        self.par[r] = self.find(self.par[r])
+        return self.par[r]
 
-    def find(self, root):
-        if self.par[root] == root:
-            return root
-        self.par[root] = self.find(self.par[root])
-        return self.par[root]
+    def join(self, u, v):
+        rx, ry = self.find(u), self.find(v)
 
-    def union(self, u, v):
-        rootX, rootY = self.find(u), self.find(v)
+        if rx == ry: return
+        
+        if len(self.grps[rx]) > len(self.grps[ry]):
+            rx, ry = ry, rx
 
-        if rootX == rootY:
-            return True
-
-        if self.enemies[rootX].intersection(self.members[rootY]):
-            return False
-
-        if self.size[rootX] < self.size[rootY]:
-            rootX, rootY = rootY, rootX
-
-        self.par[rootY] = rootX
-        self.enemies[rootX] |= self.enemies[rootY]
-        self.members[rootX] |= self.members[rootY]
-        self.size[rootX] += self.size[rootY]
-
-        return True
-
+        self.par[rx] = ry
+        self.grps[ry] |= self.grps[rx]
 
 class Solution:
-    def friendRequests(self, n: int, restrictions: List[List[int]], requests: List[List[int]]) -> List[bool]:
-        uf = UnionFind(n, restrictions)
+    def friendRequests(self, n: int, restrictions: list[list[int]], requests: list[list[int]]) -> list[bool]:
+        dsu = DSU(n)
+        m = len(requests)
+        ans = [True] * m
+        k = len(restrictions)
 
-        ans = []
-        for u, v in requests:
-            ans.append(uf.union(u, v))
+        for i in range(m):
+            x, y = requests[i]
+            px, py = dsu.find(x), dsu.find(y)
+            add = True
+
+            for j in range(k):
+                nx, ny = restrictions[j]
+
+                if (nx in dsu.grps[px] and ny in dsu.grps[py]) or (ny in dsu.grps[px] and nx in dsu.grps[py]):
+                    add = False
+            
+            if add: dsu.join(px, py)
+            else: ans[i] = False
 
         return ans
-
-        
-        
