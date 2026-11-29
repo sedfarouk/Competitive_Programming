@@ -1,7 +1,12 @@
 class DSU:
-    def __init__(self, n):
-        self.par = {i:i for i in range(n)}
-        self.grps = {i:{i,} for i in range(n)}
+    def __init__(self, n, restrictions):
+        self.par = [*range(n)]
+        self.members = [{i,} for i in range(n)]
+        self.enemies = [set() for i in range(n)]
+
+        for u, v in restrictions:
+            self.enemies[u].add(v)
+            self.enemies[v].add(u)
 
     def find(self, r):
         if self.par[r] == r: return r
@@ -11,33 +16,29 @@ class DSU:
     def join(self, u, v):
         rx, ry = self.find(u), self.find(v)
 
-        if rx == ry: return
-        
-        if len(self.grps[rx]) > len(self.grps[ry]):
+        if rx == ry: 
+            return True
+
+        if self.enemies[rx].intersection(self.members[ry]):
+            return False
+
+        if len(self.members[rx]) > len(self.members[ry]):
             rx, ry = ry, rx
 
         self.par[rx] = ry
-        self.grps[ry] |= self.grps[rx]
+        self.members[ry] |= self.members[rx]
+        self.enemies[ry] |= self.enemies[rx]
+
+        return True
+
 
 class Solution:
     def friendRequests(self, n: int, restrictions: list[list[int]], requests: list[list[int]]) -> list[bool]:
-        dsu = DSU(n)
+        dsu = DSU(n, restrictions)
         m = len(requests)
-        ans = [True] * m
-        k = len(restrictions)
+        ans = []
 
-        for i in range(m):
-            x, y = requests[i]
-            px, py = dsu.find(x), dsu.find(y)
-            add = True
-
-            for j in range(k):
-                nx, ny = restrictions[j]
-
-                if (nx in dsu.grps[px] and ny in dsu.grps[py]) or (ny in dsu.grps[px] and nx in dsu.grps[py]):
-                    add = False
-            
-            if add: dsu.join(px, py)
-            else: ans[i] = False
+        for u, v in requests:
+            ans.append(dsu.join(u, v))        
 
         return ans
