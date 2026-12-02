@@ -1,38 +1,48 @@
-class dsu:
+class DSU:
     def __init__(self, n):
-        self.par = [*range(n)]
-        self.idx = [[i] for i in range(n)]
+        self.par = list(range(n))
+        self.sz = [1] * n
 
-    def find(self, r):
-        if self.par[r] == r: return r
-        self.par[r] = self.find(self.par[r])
-        return self.par[r]
+    def find(self, x):
+        if self.par[x] != x:
+            self.par[x] = self.find(self.par[x])
+        return self.par[x]
 
-    def join(self, x, y):
-        rx, ry = self.find(x), self.find(y)
-        
-        if rx == ry: return
-        if len(self.idx[rx]) > len(self.idx[ry]): rx, ry = ry, rx
+    def union(self, x, y):
+        x, y = self.find(x), self.find(y)
 
-        self.par[rx] = ry
-        self.idx[ry].extend(self.idx[rx])
-        self.idx[rx].clear()
+        if x == y:
+            return
+
+        if self.sz[x] < self.sz[y]:
+            x, y = y, x
+
+        self.par[y] = x
+        self.sz[x] += self.sz[y]
 
 
 class Solution:
     def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:
         n = len(s)
-        uf = dsu(n)
-        ans = [""] * n
+        uf = DSU(n)
 
         for x, y in pairs:
-            uf.join(x, y)
+            uf.union(x, y)
 
-        for i in uf.idx:
-            i.sort(key = lambda x:s[x])
-            ti = sorted(i)
+        groups = [[] for _ in range(n)]
 
-            for j, c in zip(i, ti):
-                ans[c] = s[j]
-        
-        return "".join(ans)
+        for i in range(n):
+            groups[uf.find(i)].append(i)
+
+        ans = list(s)
+
+        for group in groups:
+            if len(group) <= 1:
+                continue
+
+            chars = sorted(s[i] for i in group)
+
+            for i, c in zip(group, chars):
+                ans[i] = c
+
+        return ''.join(ans)
