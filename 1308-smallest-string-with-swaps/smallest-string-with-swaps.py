@@ -1,48 +1,42 @@
-class DSU:
-    def __init__(self, n):
-        self.par = list(range(n))
-        self.sz = [1] * n
-
-    def find(self, x):
-        if self.par[x] != x:
-            self.par[x] = self.find(self.par[x])
-        return self.par[x]
-
-    def union(self, x, y):
-        x, y = self.find(x), self.find(y)
-
-        if x == y:
-            return
-
-        if self.sz[x] < self.sz[y]:
-            x, y = y, x
-
-        self.par[y] = x
-        self.sz[x] += self.sz[y]
-
+from collections import defaultdict
+from heapq import heapify, heappop
 
 class Solution:
     def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:
         n = len(s)
-        uf = DSU(n)
+        par = list(range(n))
+        sz = [1] * n
+
+        def find(x):
+            if par[x] != x:
+                par[x] = find(par[x])
+            return par[x]
+
+        def union(x, y):
+            x, y = find(x), find(y)
+            if x == y:
+                return
+
+            if sz[x] < sz[y]:
+                x, y = y, x
+
+            par[y] = x
+            sz[x] += sz[y]
 
         for x, y in pairs:
-            uf.union(x, y)
+            union(x, y)
 
-        groups = [[] for _ in range(n)]
+        groups = defaultdict(list)
+
+        for i, c in enumerate(s):
+            groups[find(i)].append(c)
+
+        for chars in groups.values():
+            heapify(chars)
+
+        ans = []
 
         for i in range(n):
-            groups[uf.find(i)].append(i)
-
-        ans = list(s)
-
-        for group in groups:
-            if len(group) <= 1:
-                continue
-
-            chars = sorted(s[i] for i in group)
-
-            for i, c in zip(group, chars):
-                ans[i] = c
+            ans.append(heappop(groups[find(i)]))
 
         return ''.join(ans)
