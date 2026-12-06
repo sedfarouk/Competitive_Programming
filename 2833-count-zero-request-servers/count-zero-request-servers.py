@@ -12,7 +12,6 @@ class Solution:
             while j < i and logs[j][1] < q - x:
                 if logs[j][1] >= p and logs[j][0] in s:
                     s[logs[j][0]] -= 1
-
                     if s[logs[j][0]] == 0: del s[logs[j][0]]
                 j += 1
 
