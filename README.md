@@ -1,4 +1,38 @@
-A collection of LeetCode problems I have solved! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
+# Competitive Programming
+
+A collection of my solutions to algorithmic and competitive programming problems across various platforms, including **LeetCode, Codeforces, HackerRank, and others**.
+
+This repository documents my problem-solving journey, the concepts I've explored, and the progress I've made over time.
+
+## Platforms
+
+- **[LeetCode](https://leetcode.com/)** – Data structures, algorithms, problem-solving patterns, and interview preparation.
+- **[Codeforces](https://codeforces.com/)** – Competitive programming and algorithmic problem-solving.
+- **[HackerRank](https://www.hackerrank.com/)** – Programming challenges and algorithmic exercises.
+- **Others** – Solutions from various programming platforms and contests.
+
+## What You'll Find
+
+- Solutions to problems of varying difficulty.
+- Implementations of common data structures and algorithms.
+- Dynamic programming, graph algorithms, greedy algorithms, and more.
+- Different approaches to solving algorithmic problems.
+
+## Languages
+
+Primarily Python, alongside solutions in other programming languages.
+
+## A Note
+
+This repository is an ongoing record of my learning and problem-solving practice. Solutions are added as I work through new problems and explore different techniques.
+
+The goal has never been just to accumulate solved problems, but to become a better problem solver along the way.
+
+---
+
+*Always learning. Always solving.*
+
+Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
 ## Bit Manipulation
