@@ -18,19 +18,13 @@ class Solution:
         for i in range(n):
             c = 0
             for j in range(m):
-                if g1[j][i] > c:
-                    c += 1
-                elif c > 0:
-                    c = g1[j][i]
+                c = min(g1[j][i], c + 1)
                 ans += max(0, c - 1)
 
         for i in range(n):
             c = 0
             for j in range(m - 1, -1, -1):
-                if g1[j][i] > c:
-                    c += 1
-                elif c > 0:
-                    c = g1[j][i]
+                c = min(g1[j][i], c + 1)
                 ans += max(0, c - 1)
 
         return ans
